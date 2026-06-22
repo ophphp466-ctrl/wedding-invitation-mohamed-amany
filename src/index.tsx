@@ -79,16 +79,26 @@ app.post('/api/rsvp', async (c) => {
   return c.json({ ok: true, wish })
 })
 
-// Serve the main page from the static asset bundle (Cloudflare Pages ASSETS binding)
+// Serve the main page from the static asset bundle
 app.get('/', async (c) => {
   if (c.env?.ASSETS) {
     const url = new URL(c.req.url)
     url.pathname = '/static/index.html'
     const res = await c.env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }))
-    const html = await res.text()
-    return c.html(html)
+    if (res.ok) {
+      const html = await res.text()
+      return c.html(html)
+    }
   }
   return c.redirect('/static/index.html', 302)
+})
+
+// Fallback for static assets
+app.get('/static/*', async (c) => {
+  if (c.env?.ASSETS) {
+    return c.env.ASSETS.fetch(c.req.raw)
+  }
+  return c.notFound()
 })
 
 export default app
