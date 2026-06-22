@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="theme-color" content="#F7F1E6" />
+<title>Mohamed &amp; Amany — دعوة زفاف</title>
+<meta name="description" content="يتشرف محمد وأماني بدعوتكم لحضور حفل زفافهما — 25 يونيو 2026، قاعة هليوبوليس. تجربة دعوة سينمائية تفاعلية." />
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mohamed & Amany — دعوة زفاف" />
+<meta property="og:description" content="نتشرف بحضوركم حفل الزفاف · 25 يونيو 2026 · قاعة هليوبوليس" />
+<meta property="og:locale" content="ar_EG" />
+
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cairo:wght@200;300;400;600;700&family=Tangerine:wght@400;700&family=Marcellus&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" />
+
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<!-- Three.js (module via importmap) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div id="cursor" class="cursor"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+<!-- ============ 3D BACKGROUND ============ -->
+<canvas id="bg-3d"></canvas>
+
+<!-- ============ 2D PETALS ============ -->
+<canvas id="petals-canvas"></canvas>
+
+<!-- ============ GRAIN / VIGNETTE ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="seal">
+      <svg viewBox="0 0 140 140" class="seal-ring">
+        <circle class="ring-bg" cx="70" cy="70" r="60" />
+        <circle class="ring-fg" cx="70" cy="70" r="60" />
+      </svg>
+      <div class="seal-mono">M<span>&amp;</span>A</div>
+    </div>
+    <div class="preloader-text">جارٍ تجهيز دعوتكم<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+    <div class="preloader-bar"><span id="pl-bar"></span></div>
+    <div class="preloader-pct" id="pl-pct">0%</div>
+  </div>
+</div>
+
+<!-- ============ ENVELOPE INTRO ============ -->
+<div id="envelope-stage" class="envelope-stage">
+  <div class="env-hint" id="env-hint"><i class="fa-solid fa-hand-pointer"></i> اضغط لفتح الدعوة</div>
+  <div class="envelope" id="envelope">
+    <div class="env-shadow"></div>
+    <div class="env-back"></div>
+    <div class="env-letter" id="env-letter">
+      <div class="letter-mono">M <span>&amp;</span> A</div>
+      <div class="letter-line"></div>
+      <p class="letter-invite">دعوة زفاف</p>
+      <p class="letter-names">محمد &amp; أماني</p>
+      <p class="letter-open">اضغط للمتابعة</p>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap" id="env-flap">
+      <div class="wax-seal"><span>M&amp;A</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUDIO TOGGLE ============ -->
+<button id="audio-toggle" class="audio-toggle" aria-label="تشغيل الموسيقى" title="موسيقى">
+  <span class="audio-bars"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div id="scroll-progress"></div>
+
+<!-- ============ NAV DOTS ============ -->
+<nav class="nav-dots" id="nav-dots" aria-label="تنقل سريع">
+  <a href="#hero" class="dot active" data-label="الدعوة"></a>
+  <a href="#story" class="dot" data-label="حكايتنا"></a>
+  <a href="#countdown" class="dot" data-label="العدّاد"></a>
+  <a href="#events" class="dot" data-label="التفاصيل"></a>
+  <a href="#gallery" class="dot" data-label="لحظاتنا"></a>
+  <a href="#rsvp" class="dot" data-label="أكّد حضورك"></a>
+</nav>
+
+<main id="main-content">
+
+<!-- ============ HERO ============ -->
+<header id="hero" class="hero">
+  <div class="floral floral-tl"><svg viewBox="0 0 300 300"><use href="#floral-spray"/></svg></div>
+  <div class="floral floral-br"><svg viewBox="0 0 300 300"><use href="#floral-spray"/></svg></div>
+
+  <div class="hero-frame" id="hero-frame">
+    <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+    <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+
+    <div class="hero-content">
+      <div class="reveal hero-sprig" data-reveal>
+        <svg viewBox="0 0 100 40"><use href="#sprig-small"/></svg>
+        <span class="tiny-heart"><i class="fa-solid fa-heart"></i></span>
+      </div>
+
+      <p class="hero-eyebrow reveal" data-reveal>يتشرفان بدعوتكم لحضور حفل زفاف</p>
+
+      <h1 class="hero-names">
+        <span class="name-line reveal" data-reveal data-split>Mohamed</span>
+        <span class="amp reveal" data-reveal><span class="amp-line"></span>&amp;<span class="amp-line"></span></span>
+        <span class="name-line italic reveal" data-reveal data-split>Amany</span>
+      </h1>
+
+      <p class="hero-arabic reveal" data-reveal>محمـد &nbsp;&amp;&nbsp; أمانـي</p>
+
+      <div class="hero-divider reveal" data-reveal>
+        <span class="line"></span><i class="fa-solid fa-heart"></i><span class="line"></span>
+      </div>
+
+      <p class="hero-message reveal" data-reveal>
+        يسعدنا أن تشاركونا فرحتنا<br />ونبدأ معاً رحلة العمر بحضوركم الكريم
+      </p>
+
+      <a href="#story" class="hero-scroll reveal" data-reveal>
+        <span>اكتشف حكايتنا</span>
+        <span class="scroll-mouse"><span class="scroll-dot"></span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STORY (timeline) ============ -->
+<section id="story" class="section story-section">
+  <div class="sec-ornament" data-reveal><svg viewBox="0 0 200 40"><use href="#divider"/></svg></div>
+  <h2 class="sec-title" data-reveal>حكايتنا</h2>
+  <p class="sec-sub" data-reveal>كل قصة عظيمة لها بداية... وهذه بدايتنا</p>
+
+  <div class="timeline" id="timeline">
+    <span class="tl-spine"></span>
+    <article class="tl-item" data-reveal>
+      <div class="tl-icon"><i class="fa-solid fa-mug-hot"></i></div>
+      <div class="tl-card">
+        <span class="tl-year">اللقاء الأول</span>
+        <h3>حيث بدأ كل شيء</h3>
+        <p>نظرة، ابتسامة، وحديث لم ننتبه كيف امتدّ لساعات — لحظة بسيطة غيّرت مسار حياتنا.</p>
+      </div>
+    </article>
+    <article class="tl-item" data-reveal>
+      <div class="tl-icon"><i class="fa-solid fa-heart"></i></div>
+      <div class="tl-card">
+        <span class="tl-year">وقعنا في الحب</span>
+        <h3>قلبان · حكاية واحدة</h3>
+        <p>اكتشفنا أن أجمل الطرق هي تلك التي نمشيها معاً، وأن السعادة تتضاعف حين تُقاسم.</p>
+      </div>
+    </article>
+    <article class="tl-item" data-reveal>
+      <div class="tl-icon"><i class="fa-solid fa-ring"></i></div>
+      <div class="tl-card">
+        <span class="tl-year">قال نعم · قالت نعم</span>
+        <h3>وعدٌ للأبد</h3>
+        <p>سؤال واحد، وإجابة من القلب، وخاتمٌ يحمل وعداً بأن نكمل الطريق يداً بيد.</p>
+      </div>
+    </article>
+    <article class="tl-item" data-reveal>
+      <div class="tl-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+      <div class="tl-card">
+        <span class="tl-year">25 يونيو 2026</span>
+        <h3>بداية رحلة العمر</h3>
+        <p>واليوم ندعوكم لتشاركونا أجمل لحظات حياتنا، فحضوركم هو أغلى الهدايا.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown" class="section countdown-section">
+  <div class="sec-ornament" data-reveal><svg viewBox="0 0 200 40"><use href="#divider"/></svg></div>
+  <h2 class="sec-title" data-reveal>باقٍ على الفرح</h2>
+  <p class="sec-sub" data-reveal>عدٌّ تنازلي حتى ليلة العمر</p>
+
+  <div class="countdown" id="countdown-clock" data-reveal>
+    <div class="cd-unit"><div class="cd-flip"><span class="cd-num" id="cd-days">00</span></div><span class="cd-label">يوم</span></div>
+    <div class="cd-sep"><span></span><span></span></div>
+    <div class="cd-unit"><div class="cd-flip"><span class="cd-num" id="cd-hours">00</span></div><span class="cd-label">ساعة</span></div>
+    <div class="cd-sep"><span></span><span></span></div>
+    <div class="cd-unit"><div class="cd-flip"><span class="cd-num" id="cd-mins">00</span></div><span class="cd-label">دقيقة</span></div>
+    <div class="cd-sep"><span></span><span></span></div>
+    <div class="cd-unit"><div class="cd-flip"><span class="cd-num" id="cd-secs">00</span></div><span class="cd-label">ثانية</span></div>
+  </div>
+  <p class="cd-date" data-reveal>الخميس · 25 يونيو 2026 · التاسعة مساءً</p>
+  <div class="cd-celebrate" id="cd-celebrate" hidden>
+    <i class="fa-solid fa-champagne-glasses"></i>
+    <p>اليوم هو يوم الفرح! 🎉</p>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section id="events" class="section events-section">
+  <div class="sec-ornament" data-reveal><svg viewBox="0 0 200 40"><use href="#divider"/></svg></div>
+  <h2 class="sec-title" data-reveal>تفاصيل المناسبة</h2>
+  <p class="sec-sub" data-reveal>نتشرف بحضوركم في يومينا المميّزين</p>
+
+  <div class="events-grid">
+    <article class="event-card" data-reveal data-tilt>
+      <div class="event-glow"></div>
+      <div class="event-icon"><svg viewBox="0 0 80 80"><use href="#icon-henna"/></svg></div>
+      <h3 class="event-name">ليلة الحنّة</h3>
+      <span class="event-rule"></span>
+      <p class="event-date"><i class="fa-regular fa-calendar"></i> 23 يونيو 2026</p>
+      <p class="event-time"><i class="fa-regular fa-clock"></i> الثامنة مساءً</p>
+      <p class="event-place"><i class="fa-solid fa-location-dot"></i> منزل العائلة</p>
+    </article>
+
+    <div class="events-divider" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+
+    <article class="event-card highlight" data-reveal data-tilt>
+      <div class="event-glow"></div>
+      <span class="event-badge">اليوم الكبير</span>
+      <div class="event-icon"><svg viewBox="0 0 80 80"><use href="#icon-rings"/></svg></div>
+      <h3 class="event-name">حفل الزفاف</h3>
+      <span class="event-rule"></span>
+      <p class="event-date"><i class="fa-regular fa-calendar"></i> 25 يونيو 2026</p>
+      <p class="event-time"><i class="fa-regular fa-clock"></i> التاسعة مساءً</p>
+      <p class="event-place"><i class="fa-solid fa-location-dot"></i> قاعة هليوبوليس</p>
+      <a class="event-map-btn" href="https://maps.google.com/?q=Heliopolis+Hall+Cairo" target="_blank" rel="noopener">
+        <i class="fa-solid fa-map-location-dot"></i> الموقع على الخريطة
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="section quote-section">
+  <div class="quote-wrap" data-reveal>
+    <i class="fa-solid fa-quote-right quote-mark"></i>
+    <p class="quote-text">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+    <span class="quote-cite">— سورة الروم · 21</span>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="section gallery-section">
+  <div class="sec-ornament" data-reveal><svg viewBox="0 0 200 40"><use href="#divider"/></svg></div>
+  <h2 class="sec-title" data-reveal>لحظاتنا</h2>
+  <p class="sec-sub" data-reveal>بداية حكاية لا تنتهي</p>
+  <div class="gallery-grid">
+    <figure class="gal-item" data-reveal><div class="gal-art a1"><i class="fa-solid fa-champagne-glasses"></i></div><figcaption>الاحتفال</figcaption></figure>
+    <figure class="gal-item" data-reveal><div class="gal-art a2"><i class="fa-solid fa-ring"></i></div><figcaption>الوعد</figcaption></figure>
+    <figure class="gal-item" data-reveal><div class="gal-art a3"><i class="fa-solid fa-heart"></i></div><figcaption>الحب</figcaption></figure>
+    <figure class="gal-item" data-reveal><div class="gal-art a4"><i class="fa-solid fa-dove"></i></div><figcaption>السلام</figcaption></figure>
+    <figure class="gal-item" data-reveal><div class="gal-art a5"><i class="fa-solid fa-cake-candles"></i></div><figcaption>الفرح</figcaption></figure>
+    <figure class="gal-item" data-reveal><div class="gal-art a6"><i class="fa-solid fa-music"></i></div><figcaption>الموسيقى</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section id="rsvp" class="section rsvp-section">
+  <div class="floral floral-rsvp"><svg viewBox="0 0 300 300"><use href="#floral-spray"/></svg></div>
+  <div class="sec-ornament" data-reveal><svg viewBox="0 0 200 40"><use href="#divider"/></svg></div>
+  <h2 class="sec-title" data-reveal>أكّد حضورك</h2>
+  <p class="sec-sub" data-reveal>سعادتنا تكتمل بوجودكم — شاركونا الردّ</p>
+
+  <form id="rsvp-form" class="rsvp-form" data-reveal>
+    <div class="field">
+      <label for="guest_name">الاسم الكريم</label>
+      <input type="text" id="guest_name" name="guest_name" required placeholder="اكتب اسمك هنا" autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label>هل ستشرّفنا بالحضور؟</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="attendance" value="نعم سأحضر" checked /><span>نعم، بكل سرور 🌿</span></label>
+        <label class="radio-pill"><input type="radio" name="attendance" value="للأسف لن أتمكن" /><span>للأسف لن أتمكن</span></label>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="event">المناسبة</label>
+        <select id="event" name="event">
+          <option value="كلاهما">كلاهما</option>
+          <option value="حفل الزفاف">حفل الزفاف</option>
+          <option value="ليلة الحنّة">ليلة الحنّة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="guests_count">عدد المرافقين</label>
+        <input type="number" id="guests_count" name="guests_count" min="0" max="20" value="0" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">رسالة تهنئة (اختياري)</label>
+      <textarea id="message" name="message" rows="3" placeholder="كلمة من القلب للعروسين..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn">
+      <span class="btn-text">إرسال التأكيد</span>
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+    <p id="form-status" class="form-status" role="status"></p>
+  </form>
+
+  <div class="wishes" id="wishes-wall">
+    <h3 class="wishes-title" data-reveal>أمنيات الأحبّة <i class="fa-solid fa-heart"></i></h3>
+    <div class="wishes-list" id="wishes-list"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-sprig"><svg viewBox="0 0 100 40"><use href="#sprig-small"/></svg></div>
+  <p class="footer-names">Mohamed &amp; Amany</p>
+  <p class="footer-thanks">شكراً لمشاركتنا أجمل لحظات حياتنا</p>
+  <p class="footer-date">25 · 06 · 2026</p>
+  <p class="footer-credit">صُنع بحبّ 🤍</p>
+</footer>
+
+</main>
+
+<!-- ============ SVG DEFS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="divider">
+      <line x1="20" y1="20" x2="85" y2="20" stroke="#B89C72" stroke-width="1"/>
+      <path d="M100 14 c-3 -5 -10 -3 -10 3 c0 4 6 8 10 11 c4 -3 10 -7 10 -11 c0 -6 -7 -8 -10 -3z" fill="#B89C72"/>
+      <line x1="115" y1="20" x2="180" y2="20" stroke="#B89C72" stroke-width="1"/>
+    </g>
+    <g id="sprig-small" stroke="#B89C72" fill="none" stroke-width="1" stroke-linecap="round">
+      <path d="M50 38 L50 8"/>
+      <path d="M50 30 C40 28 34 22 32 14" /><path d="M50 30 C60 28 66 22 68 14"/>
+      <path d="M50 22 C42 21 37 16 35 10"/><path d="M50 22 C58 21 63 16 65 10"/>
+      <ellipse cx="32" cy="13" rx="4" ry="2.5" transform="rotate(-35 32 13)" fill="#C9B896" stroke="none"/>
+      <ellipse cx="68" cy="13" rx="4" ry="2.5" transform="rotate(35 68 13)" fill="#C9B896" stroke="none"/>
+      <ellipse cx="35" cy="9" rx="3.5" ry="2" transform="rotate(-35 35 9)" fill="#C9B896" stroke="none"/>
+      <ellipse cx="65" cy="9" rx="3.5" ry="2" transform="rotate(35 65 9)" fill="#C9B896" stroke="none"/>
+    </g>
+    <g id="icon-henna" stroke="#B89C72" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 70 L28 46 C28 44 30 44 30 46 L30 60 M34 60 L34 32 C34 30 36 30 36 32 L36 58 M40 58 L40 28 C40 26 42 26 42 28 L42 56 M46 58 L46 32 C46 30 48 30 48 32 L48 60 M52 62 L52 42 C52 40 54 40 54 42 L54 60 M28 56 C24 56 22 60 24 64 L30 72 C34 78 46 80 52 74 L54 62"/>
+      <circle cx="40" cy="64" r="2.2" fill="#B89C72" stroke="none"/>
+      <circle cx="36" cy="50" r="1.4" fill="#B89C72" stroke="none"/>
+      <circle cx="44" cy="50" r="1.4" fill="#B89C72" stroke="none"/>
+    </g>
+    <g id="icon-rings" stroke="#B89C72" fill="none" stroke-width="1.6">
+      <circle cx="34" cy="46" r="16"/>
+      <circle cx="50" cy="42" r="16"/>
+      <path d="M30 28 l4 5 l4 -5z" fill="#B89C72" stroke="none"/>
+      <path d="M46 24 l4 5 l4 -5z" fill="#B89C72" stroke="none"/>
+    </g>
+    <g id="floral-spray">
+      <g stroke="#A9A48C" fill="none" stroke-width="1.4" stroke-linecap="round">
+        <path d="M20 20 C70 40 120 80 150 150"/>
+        <path d="M20 20 C50 60 60 110 60 170"/>
+        <path d="M20 20 C80 30 140 30 200 50"/>
+      </g>
+      <g fill="#C7C0AC" opacity="0.85">
+        <ellipse cx="60" cy="60" rx="14" ry="7" transform="rotate(40 60 60)"/>
+        <ellipse cx="95" cy="95" rx="16" ry="8" transform="rotate(45 95 95)"/>
+        <ellipse cx="50" cy="110" rx="13" ry="6" transform="rotate(75 50 110)"/>
+        <ellipse cx="130" cy="60" rx="13" ry="6" transform="rotate(20 130 60)"/>
+        <ellipse cx="120" cy="125" rx="15" ry="7" transform="rotate(55 120 125)"/>
+      </g>
+      <g transform="translate(40,45)"><use href="#blossom"/></g>
+      <g transform="translate(110,110) scale(1.2)"><use href="#blossom"/></g>
+      <g transform="translate(30,130) scale(0.8)"><use href="#blossom"/></g>
+    </g>
+    <g id="blossom">
+      <g fill="#FBF8F2" stroke="#E4DCCB" stroke-width="0.8">
+        <ellipse cx="0" cy="-13" rx="8" ry="13"/>
+        <ellipse cx="12" cy="-4" rx="8" ry="13" transform="rotate(72 12 -4)"/>
+        <ellipse cx="8" cy="11" rx="8" ry="13" transform="rotate(144 8 11)"/>
+        <ellipse cx="-8" cy="11" rx="8" ry="13" transform="rotate(216 -8 11)"/>
+        <ellipse cx="-12" cy="-4" rx="8" ry="13" transform="rotate(288 -12 -4)"/>
+      </g>
+      <circle cx="0" cy="0" r="4" fill="#D9C79E"/>
+      <g fill="#C9B896"><circle cx="2" cy="-2" r="1"/><circle cx="-2" cy="2" r="1"/><circle cx="2" cy="2" r="1"/><circle cx="-2" cy="-2" r="1"/></g>
+    </g>
+  </defs>
+</svg>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
